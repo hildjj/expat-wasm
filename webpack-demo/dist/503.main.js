@@ -1,1 +1,1 @@
-(self.webpackChunkwebpack_demo=self.webpackChunkwebpack_demo||[]).push([[503],{503(){}}]);
+(Array.isArray(self.webpackChunkwebpack_demo)?self.webpackChunkwebpack_demo:self.webpackChunkwebpack_demo=[]).push([[503],{503(){}}]);
