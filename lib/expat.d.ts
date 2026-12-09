@@ -13,8 +13,7 @@ declare var RuntimeExports: {
      * @param {Object=} opts
      */
     ccall: (ident: any, returnType?: (string | null) | undefined, argTypes?: any[] | undefined, args?: any[] | undefined, opts?: Object | undefined) => any;
-    /** @param {string=} sig */
-    addFunction: (func: any, sig?: string | undefined) => any;
+    addFunction: any;
     removeFunction: (index: any) => void;
     /**
      * Given a pointer 'ptr' to a null-terminated UTF8-encoded string in the

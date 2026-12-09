@@ -1,6 +1,6 @@
 import {ParseStream} from './stream.js';
 import XmlParser from '../lib/index.js';
-import test from 'ava';
+import test from 'node:test';
 
 test('using', t => {
   let destroy = false;
@@ -14,6 +14,6 @@ test('using', t => {
     });
     p.parse(`<foo/>`);
   }
-  t.true(destroy);
-  t.true(valid);
+  t.assert.ok(destroy);
+  t.assert.ok(valid);
 });

@@ -5,7 +5,7 @@ export default [
   {
     ignores: [
       'lib/expat.js',
-      'test/using.ava.js',
+      'test/using.test.js',
       'webpack-demo/dist/**',
     ],
   },

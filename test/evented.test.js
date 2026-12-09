@@ -3,14 +3,14 @@ import {ParseStream} from './stream.js';
 import XmlParser from '../lib/index.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import test from 'ava';
+import test from 'node:test';
 import url from 'node:url';
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 test('version', t => {
-  t.is(XmlParser.XML_ExpatVersion(), 'expat_2.10.0');
+  t.assert.equal(XmlParser.XML_ExpatVersion(), 'expat_2.11.0');
 });
 
 test('parse', t => {
@@ -32,10 +32,10 @@ test('parse', t => {
   <baz xmlns="urn:f" x:c="no">&js;</baz>
 </x:foo>`);
 
-  t.deepEqual(p.triple('foo'), {local: 'foo'});
-  t.deepEqual(p.triple('urn:f|foo|x'), {ns: 'urn:f', local: 'foo', prefix: 'x'});
-  t.deepEqual(p.triple('urn:f|foo'), {ns: 'urn:f', local: 'foo'});
-  t.snapshot(ps.events);
+  t.assert.deepEqual(p.triple('foo'), {local: 'foo'});
+  t.assert.deepEqual(p.triple('urn:f|foo|x'), {ns: 'urn:f', local: 'foo', prefix: 'x'});
+  t.assert.deepEqual(p.triple('urn:f|foo'), {ns: 'urn:f', local: 'foo'});
+  t.assert.snapshot(ps.events);
 
   p.destroy();
 });
@@ -52,20 +52,20 @@ test('tdt', t => {
 <TVSCHEDULE><CHANNEL/></TVSCHEDULE>`);
   p.destroy();
 
-  t.snapshot(ps.events);
+  t.assert.snapshot(ps.events);
 });
 
 test('error', t => {
   const p = new XmlParser({
     base: 'file:///fixtures/external.xml',
   });
-  t.throws(() => p.parse('>>'));
+  t.assert.throws(() => p.parse('>>'));
   p.destroy();
-  t.throws(() => p.parse('<foo/>'));
-  t.throws(() => p.reset());
+  t.assert.throws(() => p.parse('<foo/>'));
+  t.assert.throws(() => p.reset());
 
   const q = new XmlParser(null, XmlParser.NO_NAMESPACES);
-  t.deepEqual(q.triple('foo|bar|baz'), {local: 'foo|bar|baz'});
+  t.assert.deepEqual(q.triple('foo|bar|baz'), {local: 'foo|bar|baz'});
   q.destroy();
 });
 
@@ -74,7 +74,7 @@ test('chunks', t => {
   const ps = new ParseStream(p);
   p.parse('<fo', 0);
   p.parse('o/>');
-  t.deepEqual(ps.events, [
+  t.assert.deepEqual(ps.events, [
     ['startElement', 'foo', {}],
     ['endElement', 'foo'],
   ]);
@@ -92,7 +92,7 @@ test('no namespaces', t => {
   chunk = Buffer.from('<b:boo xmlns:b="urn:b"/></foo>');
   chunk = new Uint8ClampedArray(chunk, 0, chunk.length);
   p.parse(chunk, 1);
-  t.deepEqual(ps.events, [
+  t.assert.deepEqual(ps.events, [
     ['startElement', 'foo', {xmlns: 'urn:bar'}],
     ['startElement', 'b:boo', {'xmlns:b': 'urn:b'}],
     ['endElement', 'b:boo'],
@@ -103,31 +103,31 @@ test('no namespaces', t => {
 test('input types', t => {
   const p = new XmlParser();
   // @ts-ignore
-  t.throws(() => p.parse(null));
+  t.assert.throws(() => p.parse(null));
   // @ts-ignore
-  t.throws(() => p.parse({}));
+  t.assert.throws(() => p.parse({}));
 });
 
 test('encoding', t => {
   const p = new XmlParser('UTF-16');
   const ps = new ParseStream(p);
   p.parse(Buffer.from('<foo/>', 'utf16le'));
-  t.deepEqual(ps.events, [
+  t.assert.deepEqual(ps.events, [
     ['startElement', 'foo', {}],
     ['endElement', 'foo'],
   ]);
   p.destroy();
   const q = new XmlParser('unknown');
-  t.is(q.encoding, 'utf8');
+  t.assert.equal(q.encoding, 'utf8');
   q.destroy();
 });
 
 test('separator', t => {
-  t.throws(() => new XmlParser(null, Symbol('wrong')));
+  t.assert.throws(() => new XmlParser(null, Symbol('wrong')));
   const p = new XmlParser(null, ',');
   const ps = new ParseStream(p);
   p.parse('<f:g xmlns:f="foo"/>');
-  t.deepEqual(ps.events, [
+  t.assert.deepEqual(ps.events, [
     ['startNamespaceDecl', 'f', 'foo'],
     ['startElement', 'foo,g,f', {}],
     ['endElement', 'foo,g,f'],
@@ -146,7 +146,7 @@ test('base', async t => {
   let p = new XmlParser({
     base: 'file:///fixtures/external.xml',
     systemEntity(base, sysId, _pubId) {
-      t.is(sysId, 'address.dtd');
+      t.assert.equal(sysId, 'address.dtd');
       return {
         base: new URL(sysId, base).toString(),
         data: address,
@@ -157,9 +157,9 @@ test('base', async t => {
   p.parse(external);
 
   p.destroy();
-  t.snapshot(ps.events);
+  t.assert.snapshot(ps.events);
 
-  t.throws(() => new XmlParser({base: {foo: 1}}));
+  t.assert.throws(() => new XmlParser({base: {foo: 1}}));
 
   p = new XmlParser({
     expandInternalEntities: false,
@@ -167,20 +167,20 @@ test('base', async t => {
   ps = new ParseStream(p);
   p.parse(external);
   p.destroy();
-  t.snapshot(ps.events);
+  t.assert.snapshot(ps.events);
 
   p = new XmlParser({systemEntity: 1});
   ps = new ParseStream(p);
   p.parse(external);
   p.destroy();
-  t.snapshot(ps.events);
+  t.assert.snapshot(ps.events);
 
   p = new XmlParser({systemEntity() {
     // Dummy
   }});
   const {parser} = p;
   p.on('comment', () => (p.parser = null));
-  t.throws(() => p.parse(external));
+  t.assert.throws(() => p.parse(external));
   p.parser = parser;
   p.destroy();
 
@@ -189,23 +189,23 @@ test('base', async t => {
   }});
   let er = null;
   p.on('error', e => (er = e));
-  t.throws(() => p.parse(external));
+  t.assert.throws(() => p.parse(external));
   p.destroy();
-  t.truthy(er);
+  t.assert.ok(er);
 
   const eepc = XmlParser.XML_ExternalEntityParserCreate;
   XmlParser.XML_ExternalEntityParserCreate = () => null;
   p = new XmlParser({
     base: 'file:///fixtures/external.xml',
     systemEntity(base, sysId, _pubId) {
-      t.is(sysId, 'address.dtd');
+      t.assert.equal(sysId, 'address.dtd');
       return {
         base: new URL(sysId, base).toString(),
         data: address,
       };
     },
   });
-  t.throws(() => p.parse(external));
+  t.assert.throws(() => p.parse(external));
   p.destroy();
   XmlParser.XML_ExternalEntityParserCreate = eepc;
 
@@ -216,14 +216,14 @@ test('base', async t => {
   const q = new XmlParser({
     base: 'file:///fixtures/bad.xml',
     systemEntity(base, sysId, _pubId) {
-      t.is(sysId, 'bad.dtd');
+      t.assert.equal(sysId, 'bad.dtd');
       return {
         base: new URL(sysId, base).toString(),
         data: badDTD,
       };
     },
   });
-  t.throws(() => q.parse(bad));
+  t.assert.throws(() => q.parse(bad));
   q.destroy();
 });
 
@@ -231,22 +231,22 @@ test('stop parser', t => {
   const p = new XmlParser();
   const ps = new ParseStream(p);
   p.on('startElement', () => p.stop());
-  t.throws(() => p.parse('<foo><bar/></foo>'));
+  t.assert.throws(() => p.parse('<foo><bar/></foo>'));
   p.destroy();
-  t.snapshot(ps.events);
-  t.throws(() => p.stop());
+  t.assert.snapshot(ps.events);
+  t.assert.throws(() => p.stop());
 
   const q = new XmlParser();
-  t.throws(() => q.stop());
+  t.assert.throws(() => q.stop());
 });
 
 test('double destroy', t => {
   const p = new XmlParser();
   const ps = new ParseStream(p);
-  t.true(p.destroy());
-  t.false(p.destroy());
-  t.is(ps.events.length, 2);
-  t.deepEqual(ps.events, [
+  t.assert.ok(p.destroy());
+  t.assert.ok(!p.destroy());
+  t.assert.equal(ps.events.length, 2);
+  t.assert.deepEqual(ps.events, [
     ['destroy', true],
     ['destroy', false],
   ]);
@@ -256,6 +256,6 @@ test('XML_SetBase', t => {
   // Simulate out of memory for SetBase.
   const sb = XmlParser.XML_SetBase;
   XmlParser.XML_SetBase = () => 0;
-  t.throws(() => new XmlParser({base: 'foo'}));
+  t.assert.throws(() => new XmlParser({base: 'foo'}));
   XmlParser.XML_SetBase = sb;
 });

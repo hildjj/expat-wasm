@@ -1,0 +1,523 @@
+exports[`base 1`] = `
+[
+  [
+    "comment",
+    " Initial comment "
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startDoctypeDecl",
+    "address",
+    "address.dtd",
+    "",
+    false
+  ],
+  [
+    "startBase",
+    "file:///fixtures/address.dtd"
+  ],
+  [
+    "entityDecl",
+    "CompanyName",
+    false,
+    "Liquid Technologies Ltd",
+    "file:///fixtures/address.dtd",
+    "",
+    "",
+    ""
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "endBase",
+    "file:///fixtures/address.dtd"
+  ],
+  [
+    "endDoctypeDecl"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startElement",
+    "foo",
+    {}
+  ],
+  [
+    "characterData",
+    "Liquid Technologies Ltd"
+  ],
+  [
+    "endElement",
+    "foo"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "destroy",
+    true
+  ]
+]
+`;
+
+exports[`base 2`] = `
+[
+  [
+    "comment",
+    " Initial comment "
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startDoctypeDecl",
+    "address",
+    "address.dtd",
+    "",
+    false
+  ],
+  [
+    "endDoctypeDecl"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startElement",
+    "foo",
+    {}
+  ],
+  [
+    "skippedEntity",
+    "CompanyName",
+    false
+  ],
+  [
+    "endElement",
+    "foo"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "destroy",
+    true
+  ]
+]
+`;
+
+exports[`base 3`] = `
+[
+  [
+    "comment",
+    " Initial comment "
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startDoctypeDecl",
+    "address",
+    "address.dtd",
+    "",
+    false
+  ],
+  [
+    "skippedEntity",
+    "",
+    false
+  ],
+  [
+    "endDoctypeDecl"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startElement",
+    "foo",
+    {}
+  ],
+  [
+    "skippedEntity",
+    "CompanyName",
+    false
+  ],
+  [
+    "endElement",
+    "foo"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "destroy",
+    true
+  ]
+]
+`;
+
+exports[`parse 1`] = `
+[
+  [
+    "xmlDecl",
+    "1.0",
+    "",
+    true
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "processingInstruction",
+    "xml-stylesheet",
+    "href=\\"mystyle.css\\" type=\\"text/css\\""
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startDoctypeDecl",
+    "author",
+    "",
+    "",
+    true
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "entityDecl",
+    "js",
+    false,
+    "EcmaScript",
+    "",
+    "",
+    "",
+    ""
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "entityDecl",
+    "logo",
+    false,
+    null,
+    "",
+    "images/logo.gif",
+    "",
+    "gif"
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "notationDecl",
+    "jpeg",
+    "",
+    "",
+    "JPG 1.0"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "endDoctypeDecl"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startNamespaceDecl",
+    "x",
+    "urn:f"
+  ],
+  [
+    "startElement",
+    "urn:f|foo|x",
+    {
+      "a": "b"
+    }
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "characterData",
+    "  "
+  ],
+  [
+    "comment",
+    "ack"
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "characterData",
+    "  "
+  ],
+  [
+    "startElement",
+    "a",
+    {}
+  ],
+  [
+    "characterData",
+    "bar"
+  ],
+  [
+    "endElement",
+    "a"
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "characterData",
+    "  "
+  ],
+  [
+    "startElement",
+    "b",
+    {}
+  ],
+  [
+    "endElement",
+    "b"
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "characterData",
+    "  "
+  ],
+  [
+    "startElement",
+    "boo",
+    {}
+  ],
+  [
+    "endElement",
+    "boo"
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "characterData",
+    "  "
+  ],
+  [
+    "startElement",
+    "coo",
+    {}
+  ],
+  [
+    "startCdataSection"
+  ],
+  [
+    "characterData",
+    "< & >"
+  ],
+  [
+    "endCdataSection"
+  ],
+  [
+    "endElement",
+    "coo"
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "characterData",
+    "  "
+  ],
+  [
+    "startNamespaceDecl",
+    "",
+    "urn:f"
+  ],
+  [
+    "startElement",
+    "urn:f|baz",
+    {
+      "urn:f|c|x": "no"
+    }
+  ],
+  [
+    "characterData",
+    "EcmaScript"
+  ],
+  [
+    "endElement",
+    "urn:f|baz"
+  ],
+  [
+    "endNamespaceDecl",
+    ""
+  ],
+  [
+    "characterData",
+    "\\n"
+  ],
+  [
+    "endElement",
+    "urn:f|foo|x"
+  ],
+  [
+    "endNamespaceDecl",
+    "x"
+  ]
+]
+`;
+
+exports[`stop parser 1`] = `
+[
+  [
+    "startElement",
+    "foo",
+    {}
+  ],
+  [
+    "destroy",
+    true
+  ]
+]
+`;
+
+exports[`tdt 1`] = `
+[
+  [
+    "startDoctypeDecl",
+    "TVSCHEDULE",
+    "",
+    "",
+    true
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "elementDecl",
+    "TVSCHEDULE",
+    {
+      "name": "TVSCHEDULE",
+      "type": 6,
+      "quant": 0,
+      "children": [
+        {
+          "type": 4,
+          "quant": 3,
+          "name": "CHANNEL",
+          "children": []
+        }
+      ]
+    }
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "elementDecl",
+    "CHANNEL",
+    {
+      "name": "CHANNEL",
+      "type": 3,
+      "quant": 0,
+      "children": []
+    }
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "attlistDecl",
+    "TVSCHEDULE",
+    "NAME",
+    "CDATA",
+    "",
+    true
+  ],
+  [
+    "default",
+    "\\n  "
+  ],
+  [
+    "attlistDecl",
+    "CHANNEL",
+    "CHAN",
+    "(t|f)",
+    "t",
+    false
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "endDoctypeDecl"
+  ],
+  [
+    "default",
+    "\\n"
+  ],
+  [
+    "startElement",
+    "TVSCHEDULE",
+    {}
+  ],
+  [
+    "startElement",
+    "CHANNEL",
+    {
+      "CHAN": "t"
+    }
+  ],
+  [
+    "endElement",
+    "CHANNEL"
+  ],
+  [
+    "endElement",
+    "TVSCHEDULE"
+  ],
+  [
+    "destroy",
+    true
+  ]
+]
+`;
