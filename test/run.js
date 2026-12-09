@@ -13,11 +13,9 @@ if (m && (parseInt(m.groups.major, 10) < 24)) {
   files = files.filter(f => !f.match(/using\./));
 }
 
-run({
-  cwd,
-  files,
-}).on('test:fail', () => {
-   process.exitCode = 1;
- })
- .compose(spec)
- .pipe(process.stdout);
+run({cwd, files})
+  .on('test:fail', () => {
+    process.exitCode = 1;
+  })
+  .compose(spec)
+  .pipe(process.stdout);
