@@ -1,11 +1,8 @@
 linkWorkspacePackages: true
 packages:
   - webpack-demo
-auditConfig:
-  ignoreGhsas:
-    - GHSA-gcqx-w48m-w2h4
-    - GHSA-3g3m-2fjr-6pw4
 overrides:
   fast-uri: ~4.2.3
+  glob: ~15.0.3
   markdown-it: ~15.0.3
-  minimatch: ~11.0.5
+  minimatch: ~11.0.12

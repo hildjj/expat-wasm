@@ -1,3 +1,4 @@
 {
-  "eslint.experimental.useFlatConfig": true
+  "eslint.experimental.useFlatConfig": true,
+  "cmake.sourceDirectory": "/Users/hildjj/maint/expat-wasm/wasm/libexpat/expat"
 }
