@@ -35,9 +35,9 @@ declare var RuntimeExports: {
 interface WasmModule {
   _XML_ParserCreate(_0: number): number;
   _XML_ParserCreateNS(_0: number, _1: number): number;
-  _XML_ParserFree(_0: number): void;
   _XML_ParserReset(_0: number, _1: number): number;
   _XML_ExternalEntityParserCreate(_0: number, _1: number, _2: number): number;
+  _XML_ParserFree(_0: number): void;
   _XML_SetReturnNSTriplet(_0: number, _1: number): void;
   _XML_SetUserData(_0: number, _1: number): void;
   _XML_SetBase(_0: number, _1: number): number;
