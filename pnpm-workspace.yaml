@@ -2,7 +2,5 @@ linkWorkspacePackages: true
 packages:
   - webpack-demo
 overrides:
-  fast-uri: ~4.2.3
-  glob: ~15.0.3
-  markdown-it: ~15.0.3
-  minimatch: ~11.0.12
+  glob: ~15.0.9
+  minimatch: ~11.0.19
